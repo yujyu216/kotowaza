@@ -95,6 +95,7 @@
   }
   .kcard img { width: 100%; border-radius: 10px; display: block; }
   .kcard .kword { font-size: 17px; font-weight: bold; margin-top: 6px; line-height: 1.4; }
+  .kcard .kspeak { margin-top: 6px; border: 3px solid #ffb84d; background: #fff; border-radius: 12px; font-size: 15px; font-weight: bold; padding: 4px 12px; cursor: pointer; font-family: inherit; color: #b07d2b; }
   .kcard.taken { opacity: .28; filter: grayscale(70%); pointer-events: none; }
   .kcard.shake { animation: shake .3s; }
   @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
@@ -324,9 +325,10 @@ function startKaruta() {
   kTaken = 0; kLock = false; kCurrent = null;
   const box = document.getElementById('karutaCard');
   const cards = kCards.map(function (e) {
-    return '<button class="kcard" id="kcard-' + e.key + '" onclick="tapKard(this,\'' + e.key + '\')">' +
+    return '<div class="kcard" id="kcard-' + e.key + '" onclick="tapKard(this,\'' + e.key + '\')">' +
       '<img src="' + IMG[e.key] + '" alt="">' +
-      '<div class="kword">' + e.word + '</div></button>';
+      '<div class="kword">' + e.wordHtml + '</div>' +
+      '<button class="kspeak" onclick="event.stopPropagation();speak(\'' + e.word + '\')">🔊 よんで</button></div>';
   }).join('');
   box.innerHTML =
     '<div class="yomifuda"><div class="label">📢 よみふだ（いみ）</div>' +
